@@ -1,0 +1,15 @@
+# Local (k3d / Kind) - use with: helm install ... -f values.yaml -f values-local.yaml
+
+# Ingress: ensure controller exists (e.g. ingress-nginx). Hosts like store-xxx.127.0.0.1.nip.io
+ingress:
+  ingressClassName: nginx  # or leave empty if only one controller
+
+wordpress:
+  ingress:
+    ingressClassName: nginx
+  # Use 'latest' so pulls work when Bitnami removes old immutable tags
+  image:
+    tag: latest
+  mariadb:
+    image:
+      tag: latest

@@ -1,0 +1,8 @@
+# Production (k3s on VPS) - use with: helm install ... -f values.yaml -f values-prod.yaml
+# Set store-specific hostname via --set wordpress.ingress.hostname=store-xxx.yourdomain.com
+
+wordpress:
+  ingress:
+    tls: true
+    # hostname set per store at install time
+  wordpressScheme: https

@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build / IDE
+dist/
+.vscode/
+.idea/
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Exclude code walkthrough (do not push to repo)
+docs/CODE-WALKTHROUGH.md

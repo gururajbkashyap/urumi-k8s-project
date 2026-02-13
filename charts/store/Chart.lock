@@ -1,0 +1,6 @@
+dependencies:
+- name: wordpress
+  repository: https://charts.bitnami.com/bitnami
+  version: 26.0.0
+digest: sha256:04b1c694e6c5b456933b237e8e8b13327a81edf28a7a71f87d8249f66b9845ef
+generated: "2026-02-11T10:50:54.7446989+05:30"

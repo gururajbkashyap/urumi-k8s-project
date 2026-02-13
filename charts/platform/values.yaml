@@ -1,0 +1,22 @@
+backend:
+  replicaCount: 1
+  image:
+    repository: urumi-backend
+    tag: latest
+    pullPolicy: IfNotPresent
+  service:
+    port: 4000
+  resources: {}
+  env:
+    PORT: "4000"
+
+dashboard:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: urumi-dashboard
+    tag: latest
+    pullPolicy: IfNotPresent
+  service:
+    port: 80
+  resources: {}

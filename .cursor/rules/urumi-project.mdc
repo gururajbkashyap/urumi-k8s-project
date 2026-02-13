@@ -1,0 +1,12 @@
+---
+description: Urumi store platform – backend, API, and conventions
+globs: backend/**/*
+alwaysApply: false
+---
+
+# Urumi Backend & API
+
+- Store API lives under `/api/stores`: list (GET), create (POST), delete (DELETE), get one (GET /:id).
+- Store shape: `id`, `name`, `type` (woocommerce | medusa), `status`, `storeUrl`, `createdAt`.
+- Keep backend stateless where possible; store list will be backed by K8s/orchestrator later.
+- No hardcoded secrets; use env and K8s Secrets in charts.

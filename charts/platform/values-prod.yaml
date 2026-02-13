@@ -1,0 +1,13 @@
+# Production - set replicas, resources, ingress host
+backend:
+  replicaCount: 2
+  resources:
+    requests:
+      memory: "128Mi"
+      cpu: "100m"
+    limits:
+      memory: "256Mi"
+      cpu: "500m"
+
+dashboard:
+  enabled: true

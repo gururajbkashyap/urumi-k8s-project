@@ -1,0 +1,103 @@
+.activity-sidebar {
+  position: fixed;
+  top: 64px;
+  right: 0;
+  width: 260px;
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  background: var(--bg-elevated);
+  border-left: 1px solid var(--border);
+  padding: 1rem;
+  font-size: 0.85rem;
+}
+
+.activity-section {
+  margin-bottom: 1.25rem;
+}
+
+.activity-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin: 0 0 0.5rem 0;
+}
+
+.activity-stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.activity-stats li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0;
+}
+
+.activity-stat-value {
+  font-weight: 600;
+  min-width: 1.5rem;
+}
+
+.activity-stat-ready { color: var(--success); }
+.activity-stat-provisioning { color: var(--warning); }
+.activity-stat-failed { color: var(--danger); }
+
+.activity-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.activity-empty {
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 0.25rem 0;
+}
+
+.activity-item {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-action {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+.activity-action-create {
+  background: rgba(52, 211, 153, 0.2);
+  color: var(--success);
+}
+
+.activity-action-delete {
+  background: rgba(248, 113, 113, 0.2);
+  color: var(--danger);
+}
+
+.activity-store {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.activity-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-left: auto;
+}

@@ -1,0 +1,4 @@
+# Local (k3d) - run backend/dashboard on host for dev; use this chart for prod-like deploy
+backend:
+  image:
+    pullPolicy: Always

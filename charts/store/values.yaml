@@ -1,0 +1,31 @@
+# Store-scoped values. Backend sets: store.id, store.name, ingress.hostname, passwords.
+
+store:
+  id: ""
+  name: ""
+
+# Overrides passed to Bitnami WordPress subchart
+wordpress:
+  ingress:
+    enabled: true
+    hostname: ""  # e.g. store-xyz.127.0.0.1.nip.io (set on install)
+    path: /
+  service:
+    type: ClusterIP
+  wordpressUsername: admin
+  wordpressPassword: ""  # set on install, no default
+  wordpressEmail: admin@store.local
+  wordpressBlogName: "My Store"
+  # Install WooCommerce plugin at first boot (Bitnami image supports this)
+  extraEnvVars:
+    - name: WORDPRESS_EXTRA_WP_CONTENT_INSTALL_EXTRA_PLUGINS
+      value: "woocommerce"
+  resourcesPreset: small
+  mariadb:
+    auth:
+      rootPassword: ""  # set on install
+      password: ""     # set on install
+    primary:
+      persistence:
+        enabled: true
+        size: 8Gi
