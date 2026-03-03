@@ -42,6 +42,12 @@
   letter-spacing: -0.02em;
 }
 
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
 .btn {
   border: none;
   padding: 0.5rem 1rem;

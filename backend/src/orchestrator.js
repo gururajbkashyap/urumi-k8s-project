@@ -1,11 +1,13 @@
 /**
  * Kubernetes-native store provisioning: Helm install/uninstall per store.
  * Requires: helm and kubectl in PATH, KUBECONFIG set (or in-cluster config).
+ * Supports multi-cluster via cluster-registry when clusterId is provided.
  */
 
 const { execSync, spawnSync } = require('child_process');
 const path = require('path');
 const crypto = require('crypto');
+const { getKubeEnvForCluster } = require('./cluster-registry');
 
 const REPO_ROOT = path.resolve(__dirname, '../..');
 const CHART_PATH = path.join(REPO_ROOT, 'charts/store');
@@ -14,11 +16,8 @@ const VALUES_LOCAL = path.join(REPO_ROOT, 'charts/store/values-local.yaml');
 const BASE_HOST = process.env.STORE_BASE_HOST || '127-0-0-1.nip.io';
 const SCHEME = process.env.STORE_SCHEME || 'http';
 
-function getKubeEnv() {
-  const env = { ...process.env };
-  const kc = process.env.KUBECONFIG;
-  if (kc) env.KUBECONFIG = path.isAbsolute(kc) ? kc : path.resolve(process.cwd(), kc);
-  return env;
+function getKubeEnv(clusterId) {
+  return getKubeEnvForCluster(clusterId) || { ...process.env };
 }
 
 function randomPassword() {
@@ -34,9 +33,10 @@ function getStoreUrl(storeId) {
  * Provision a WooCommerce store: create namespace and Helm release.
  * @param {string} storeId - Store id (used as namespace and release name)
  * @param {string} storeName - Display name
+ * @param {string} [clusterId] - Cluster ID from cluster registry (optional)
  * @returns {{ storeUrl: string }}
  */
-function provisionStore(storeId, storeName) {
+function provisionStore(storeId, storeName, clusterId = null) {
   const storeUrl = getStoreUrl(storeId);
   const hostname = `${storeId}.${BASE_HOST}`;
   const wordpressPassword = randomPassword();
@@ -57,7 +57,7 @@ function provisionStore(storeId, storeName) {
     '--set', `wordpress.wordpressBlogName=${storeName || storeId}`,
   ];
 
-  const env = getKubeEnv();
+  const env = getKubeEnv(clusterId);
   const execOpts = { env, encoding: 'utf8', shell: true, cwd: REPO_ROOT };
 
   console.log('Helm install', storeId, '...');
@@ -100,9 +100,10 @@ function provisionStore(storeId, storeName) {
 /**
  * Deprovision: uninstall Helm release and delete namespace.
  * @param {string} storeId
+ * @param {string} [clusterId] - Cluster ID from cluster registry (optional)
  */
-function deprovisionStore(storeId) {
-  const env = getKubeEnv();
+function deprovisionStore(storeId, clusterId = null) {
+  const env = getKubeEnv(clusterId);
 
   try {
     execSync(`helm uninstall ${storeId} --namespace ${storeId}`, { env, stdio: 'pipe', shell: true });

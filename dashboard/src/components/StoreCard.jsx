@@ -11,7 +11,7 @@ const TYPE_LABELS = {
   medusa: 'Medusa',
 }
 
-export function StoreCard({ store, onDelete }) {
+export function StoreCard({ store, onDelete, onSetupApiKeys }) {
   const config = STATUS_CONFIG[store.status] || STATUS_CONFIG.Provisioning
   const typeLabel = TYPE_LABELS[store.type] || store.type
 
@@ -47,14 +47,21 @@ export function StoreCard({ store, onDelete }) {
       </p>
       <div className="store-card-actions">
         {store.status === 'Ready' && store.storeUrl && (
-          <a
-            href={store.storeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-ghost btn-sm"
-          >
-            Open store
-          </a>
+          <>
+            <a
+              href={store.storeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-ghost btn-sm"
+            >
+              Open store
+            </a>
+            {onSetupApiKeys && (
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => onSetupApiKeys(store.id)}>
+                Setup API keys
+              </button>
+            )}
+          </>
         )}
         <button type="button" className="btn btn-danger btn-sm" onClick={onDelete}>
           Delete

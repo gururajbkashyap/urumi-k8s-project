@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from 'react'
 import { StoreList } from './components/StoreList'
 import { CreateStoreModal } from './components/CreateStoreModal'
+import { CreateFromPromptModal } from './components/CreateFromPromptModal'
+import { WooCommerceSetupModal } from './components/WooCommerceSetupModal'
 import { Header } from './components/Header'
 import { EmptyState } from './components/EmptyState'
 import { ActivitySidebar } from './components/ActivitySidebar'
@@ -14,6 +16,8 @@ export default function App() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [createOpen, setCreateOpen] = useState(false)
+  const [createFromPromptOpen, setCreateFromPromptOpen] = useState(false)
+  const [setupApiKeysStoreId, setSetupApiKeysStoreId] = useState(null)
 
   const fetchStores = useCallback(async () => {
     try {
@@ -40,6 +44,14 @@ export default function App() {
     return () => clearInterval(interval)
   }, [fetchStores])
 
+  useEffect(() => {
+    const unsub = api.subscribeActivity((entry) => {
+      setActivity((prev) => [entry, ...prev].slice(0, 50))
+      fetchStores()
+    })
+    return unsub
+  }, [fetchStores])
+
   const handleCreate = async (payload) => {
     await api.createStore(payload)
     setCreateOpen(false)
@@ -52,9 +64,19 @@ export default function App() {
     fetchStores()
   }
 
+  const handleCreateFromPrompt = async (prompt) => {
+    const idempotencyKey = crypto.randomUUID?.() ?? `client-${Date.now()}-${Math.random().toString(36).slice(2)}`
+    const data = await api.createStoreFromPrompt(prompt, idempotencyKey)
+    fetchStores()
+    return data
+  }
+
   return (
     <div className="app">
-      <Header onCreate={() => setCreateOpen(true)} />
+      <Header
+        onCreate={() => setCreateOpen(true)}
+        onCreateFromPrompt={() => setCreateFromPromptOpen(true)}
+      />
       <main className="main">
         {error && (
           <div className="banner banner-error">
@@ -69,7 +91,11 @@ export default function App() {
         ) : stores.length === 0 ? (
           <EmptyState onCreate={() => setCreateOpen(true)} />
         ) : (
-          <StoreList stores={stores} onDelete={handleDelete} />
+          <StoreList
+            stores={stores}
+            onDelete={handleDelete}
+            onSetupApiKeys={(id) => setSetupApiKeysStoreId(id)}
+          />
         )}
         <ActivitySidebar stats={stats} activity={activity} />
       </main>
@@ -77,6 +103,21 @@ export default function App() {
         <CreateStoreModal
           onClose={() => setCreateOpen(false)}
           onCreate={handleCreate}
+        />
+      )}
+      {createFromPromptOpen && (
+        <CreateFromPromptModal
+          onClose={() => setCreateFromPromptOpen(false)}
+          onCreate={handleCreateFromPrompt}
+          onCreateAsync={api.createStoreFromPromptAsync}
+          getJob={api.getJob}
+          onRefresh={fetchStores}
+        />
+      )}
+      {setupApiKeysStoreId && (
+        <WooCommerceSetupModal
+          storeId={setupApiKeysStoreId}
+          onClose={() => setSetupApiKeysStoreId(null)}
         />
       )}
     </div>
